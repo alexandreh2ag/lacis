@@ -117,9 +117,9 @@ linking:
 history:
   max_events: 100000
 defaults:
-  stale_after: 7d
-  inactive_after: 30d
-  snapshot_retention: 30d
+  stale_after: 12h
+  inactive_after: 2d
+  snapshot_retention: 3d
 workers:
   enabled: true
   concurrency: 4
@@ -247,9 +247,9 @@ it). They are then edited per namespace in the front.
 
 | Key                           | Type     | Default | Description |
 | ----------------------------- | -------- | ------- | ----------- |
-| `defaults.stale_after`        | duration | `7d`    | A host not seen for longer is stale. At least `1h`. |
-| `defaults.inactive_after`     | duration | `30d`   | A host not seen for longer is inactive, and left out of the graph by default. Must be greater than `stale_after`. |
-| `defaults.snapshot_retention` | duration | `30d`   | Snapshots older than this are purged by `purge_snapshots`; the latest of each host is always kept. At least `1h`. |
+| `defaults.stale_after`        | duration | `12h`   | A host not seen for longer is stale. At least `1h`. |
+| `defaults.inactive_after`     | duration | `2d`    | A host not seen for longer is inactive, and left out of the graph by default. Must be greater than `stale_after`. |
+| `defaults.snapshot_retention` | duration | `3d`    | Snapshots older than this are purged by `purge_snapshots`; the latest of each host is always kept. At least `1h`. |
 
 ### `workers`
 

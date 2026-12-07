@@ -267,9 +267,9 @@ mcp:                                  # MCP endpoint for AI assistants (Claudeâ€
   access_token_ttl: 1h                # the assistant renews it with its refresh token
   grant_lifetime: 30d                 # then the user authorizes the assistant again
 defaults:                             # given to a namespace at its creation
-  stale_after: 7d                     # a host not seen for longer is stale
-  inactive_after: 30d                 # then inactive, left out of the graph; more than stale_after
-  snapshot_retention: 30d             # snapshots older are purged, the latest of each host kept
+  stale_after: 12h                    # a host not seen for longer is stale
+  inactive_after: 2d                  # then inactive, left out of the graph; more than stale_after
+  snapshot_retention: 3d              # snapshots older are purged, the latest of each host kept
 workers:
   enabled: true                       # jobs and scheduled tasks in the start process; false leaves them to "worker"
   concurrency: 4

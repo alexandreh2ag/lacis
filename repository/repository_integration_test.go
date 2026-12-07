@@ -64,8 +64,9 @@ func TestNamespaceRepository(t *testing.T) {
 
 	assert.Equal(t, uuid.Version(7), f.namespace.ID.Version())
 	// Database defaults are read back on insert.
-	assert.Equal(t, 7*24*time.Hour, f.namespace.StaleAfter.Duration())
-	assert.Equal(t, 30*24*time.Hour, f.namespace.InactiveAfter.Duration())
+	assert.Equal(t, 12*time.Hour, f.namespace.StaleAfter.Duration())
+	assert.Equal(t, 2*24*time.Hour, f.namespace.InactiveAfter.Duration())
+	assert.Equal(t, 3*24*time.Hour, f.namespace.SnapshotRetention.Duration())
 	assert.False(t, f.namespace.CreatedAt.IsZero())
 
 	other := &model.Namespace{Slug: "beta", Name: "Beta", StaleAfter: model.Interval(36 * time.Hour), InactiveAfter: model.Interval(72 * time.Hour)}

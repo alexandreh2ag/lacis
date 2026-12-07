@@ -13,9 +13,9 @@ type Namespace struct {
 	Slug              string
 	Name              string
 	Description       *string
-	StaleAfter        Interval `gorm:"type:interval;default:(interval '7 days')"`
-	InactiveAfter     Interval `gorm:"type:interval;default:(interval '30 days')"`
-	SnapshotRetention Interval `gorm:"type:interval;default:(interval '30 days')"`
+	StaleAfter        Interval `gorm:"type:interval;default:(interval '12 hours')"`
+	InactiveAfter     Interval `gorm:"type:interval;default:(interval '2 days')"`
+	SnapshotRetention Interval `gorm:"type:interval;default:(interval '3 days')"`
 	CreatedAt         time.Time
 }
 

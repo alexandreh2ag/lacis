@@ -281,9 +281,9 @@ func DefaultConfig() *Config {
 		Graph:   GraphConfig{MaxNodes: 500},
 		History: HistoryConfig{MaxEvents: 100000},
 		Defaults: DefaultsConfig{
-			StaleAfter:        7 * day,
-			InactiveAfter:     30 * day,
-			SnapshotRetention: 30 * day,
+			StaleAfter:        12 * time.Hour,
+			InactiveAfter:     2 * day,
+			SnapshotRetention: 3 * day,
 		},
 		Workers: WorkersConfig{
 			Enabled:     true,

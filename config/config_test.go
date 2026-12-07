@@ -144,7 +144,7 @@ func TestLoad_File(t *testing.T) {
 	assert.Equal(t, 300, cfg.Graph.MaxNodes)
 	assert.Equal(t, 72*time.Hour, cfg.Defaults.StaleAfter)
 	assert.Equal(t, 252*time.Hour, cfg.Defaults.InactiveAfter)
-	assert.Equal(t, 30*day, cfg.Defaults.SnapshotRetention)
+	assert.Equal(t, 3*day, cfg.Defaults.SnapshotRetention)
 	assert.Equal(t, "0 4 * * *", cfg.Workers.Schedules["purge_inactive_hosts"])
 	assert.Equal(t, "15 3 * * *", cfg.Workers.Schedules["purge_snapshots"])
 	assert.Equal(t, 90*day, cfg.Workers.Params.PurgeInactiveHostsAfter)
@@ -157,7 +157,7 @@ func TestLoad_Environment(t *testing.T) {
 	t.Setenv("LACIS_AUTH_SESSION_SECRET", "env-secret-env-secret-env-secret!")
 	t.Setenv("LACIS_LISTEN_BASE_PATH", "/infra/")
 	t.Setenv("LACIS_AGENT_API_MAX_BODY_COMPRESSED", "1MB")
-	t.Setenv("LACIS_DEFAULTS_STALE_AFTER", "2d")
+	t.Setenv("LACIS_DEFAULTS_STALE_AFTER", "1d")
 	t.Setenv("LACIS_WORKERS_SCHEDULES_PURGE_SNAPSHOTS", "0 2 * * *")
 	t.Setenv("LACIS_AUTH_OIDC_SCOPES", "openid,profile,groups")
 
@@ -168,7 +168,7 @@ func TestLoad_Environment(t *testing.T) {
 	assert.Equal(t, "env-secret-env-secret-env-secret!", cfg.Auth.Session.Secret)
 	assert.Equal(t, "/infra/", cfg.Listen.Prefix())
 	assert.Equal(t, MB, cfg.AgentAPI.MaxBodyCompressed)
-	assert.Equal(t, 2*day, cfg.Defaults.StaleAfter)
+	assert.Equal(t, day, cfg.Defaults.StaleAfter)
 	assert.Equal(t, "0 2 * * *", cfg.Workers.Schedules["purge_snapshots"])
 	assert.Equal(t, "45 3 * * *", cfg.Workers.Schedules["purge_expired_tokens"])
 	assert.Equal(t, []string{"openid", "profile", "groups"}, cfg.Auth.OIDC.Scopes)
@@ -251,7 +251,7 @@ func TestConfig_Validate(t *testing.T) {
 		{name: "icon sides swapped", mutate: func(c *Config) { c.Icons.MaxSide = 8 }, want: []string{"Config.Icons.MaxSide", `"gtefield"`}},
 		{name: "icon weight too small", mutate: func(c *Config) { c.Icons.MaxSize = 100 }, want: []string{"Config.Icons.MaxSize", `"min"`}},
 		{name: "decompressed smaller", mutate: func(c *Config) { c.AgentAPI.MaxBodyDecompressed = KB }, want: []string{"Config.AgentAPI.MaxBodyDecompressed"}},
-		{name: "inactive before stale", mutate: func(c *Config) { c.Defaults.InactiveAfter = day }, want: []string{"Config.Defaults.InactiveAfter", `"gtfield"`}},
+		{name: "inactive before stale", mutate: func(c *Config) { c.Defaults.InactiveAfter = 6 * time.Hour }, want: []string{"Config.Defaults.InactiveAfter", `"gtfield"`}},
 		{name: "invalid cdn range", mutate: func(c *Config) { c.Linking.CDNRanges = []string{"cloudflare"} }, want: []string{"Config.Linking.CDNRanges[0]", `"cidr"`}},
 		{name: "unknown cdn", mutate: func(c *Config) { c.Linking.CDNs = []string{"cloudflare", "akamai"} }, want: []string{`Config.Linking.CDNs[1]: unknown CDN "akamai", one of cloudflare`}},
 		{name: "no HTTP port", mutate: func(c *Config) { c.Linking.HTTPPorts = nil }, want: []string{"Config.Linking.HTTPPorts", `"min"`}},
